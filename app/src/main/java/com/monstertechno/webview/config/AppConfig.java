@@ -1,26 +1,26 @@
 package com.monstertechno.webview.config;
 
 public class AppConfig {
-    
+
     // ========================================
     // CONFIGURATION - Update these values for your app
     // ========================================
-    
+
     /**
      * The main website URL that this app will wrap
      * ONLY UPDATE THIS URL - Everything else will auto-generate!
-     * 
+     *
      * Examples:
      * - "https://www.google.com" -> generates google.com, www.google.com, m.google.com, etc.
      * - "https://github.com" -> generates github.com, www.github.com, m.github.com, etc.
      * - "https://example.com" -> generates example.com, www.example.com, m.example.com, etc.
-     * 
+     *
      * For LOCAL HTML files in assets folder:
      * - "file:///android_asset/index.html" -> loads app/src/main/assets/index.html
      * - "file:///android_asset/theme-demo.html" -> loads app/src/main/assets/theme-demo.html
      * - "file:///android_asset/app/index.html" -> loads app/src/main/assets/app/index.html
      */
-    public static final String TARGET_WEBSITE_URL = "file:///android_asset/index.html";
+    public static final String TARGET_WEBSITE_URL = "file:///android_asset/bridge-docs.html";
     
     // ========================================
     // AUTO-GENERATED - DO NOT MODIFY BELOW
@@ -68,13 +68,6 @@ public class AppConfig {
      * Enable or disable browser notifications from the website
      */
     public static final boolean ENABLE_BROWSER_NOTIFICATIONS = true;
-    
-    /**
-     * Enable automatic status bar theme adaptation from website
-     * When enabled, the app will automatically detect website's theme colors
-     * and adapt the status bar color accordingly (dark/light mode + theme colors)
-     */
-    public static final boolean ENABLE_AUTO_THEME_ADAPTATION = true;
     
     /**
      * Show splash screen on app start
@@ -265,10 +258,4 @@ public class AppConfig {
         return ENABLE_BROWSER_NOTIFICATIONS;
     }
     
-    /**
-     * Check if auto theme adaptation should be enabled
-     */
-    public static boolean isAutoThemeAdaptationEnabled() {
-        return ENABLE_AUTO_THEME_ADAPTATION;
-    }
 }

@@ -28,7 +28,12 @@ public class JavaScriptBridge {
     private BiometricManager biometricManager;
     private NotificationManager notificationManager;
     private FileManager fileManager;
-    
+
+    // True while the web layer has an open dialog/drawer/sheet that should consume back.
+    // Written from the JS thread via setBackHandled(); read from the UI thread in the
+    // back-press callback — volatile ensures visibility across threads.
+    private volatile boolean backHandledByWeb = false;
+
     public JavaScriptBridge(Context context) {
         this.context = context;
         this.gson = new Gson();
@@ -36,7 +41,27 @@ public class JavaScriptBridge {
         this.notificationManager = new NotificationManager(context);
         this.fileManager = new FileManager(context);
     }
-    
+
+    /**
+     * Called by the web layer when a dialog, drawer, or bottom sheet opens/closes,
+     * so Android back (button or gesture) can be routed to the web layer instead
+     * of closing the app or navigating WebView history.
+     *
+     * Open:  AndroidBridge.setBackHandled(true)
+     * Close: AndroidBridge.setBackHandled(false)
+     *
+     * While true, back dispatches window.__onAndroidBack() so the page can close
+     * its own overlay (works for any web app/framework — no markup conventions required).
+     */
+    @JavascriptInterface
+    public void setBackHandled(boolean handled) {
+        backHandledByWeb = handled;
+    }
+
+    public boolean isBackHandledByWeb() {
+        return backHandledByWeb;
+    }
+
     @JavascriptInterface
     public String getDeviceInfo() {
         JsonObject deviceInfo = new JsonObject();
